@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neuroplastic Self-Organizing Map (NPSOM): A Novel Approach for Analyzing Multiomics Data</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #e67e22;
+            --text-color: #333;
+            --bg-color: #fff;
+            --max-width: 1000px;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+            background: linear-gradient(to bottom, #fff5e6, #fff);
+        }
+        h1 {
+            font-family: 'Source Serif Pro', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        .authors {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        .affiliation {
+            font-style: italic;
+            color: #666;
+        }
+        .venue {
+            margin-top: 1rem;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+        main {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        section {
+            margin-bottom: 4rem;
+        }
+        h2 {
+            font-family: 'Source Serif Pro', serif;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+        .abstract {
+            background: #fffaf0;
+            padding: 2rem;
+            border-radius: 8px;
+            font-style: italic;
+            margin-bottom: 3rem;
+            border-left: 5px solid var(--accent-color);
+        }
+        .figure {
+            text-align: center;
+            margin: 2.5rem 0;
+        }
+        .figure img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .caption {
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            color: #555;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .links {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .links a {
+            text-decoration: none;
+            color: var(--accent-color);
+            font-weight: 600;
+            border: 1px solid var(--accent-color);
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        .links a:hover {
+            background: var(--accent-color);
+            color: #fff;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-size: 0.9rem;
+        }
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+        tr:hover {
+            background-color: #fcfcfc;
+        }
+        .highlight {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        footer {
+            text-align: center;
+            padding: 3rem;
+            color: #888;
+            font-size: 0.85rem;
+            border-top: 1px solid #eee;
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Neuroplastic Self-Organizing Map (NPSOM): A Novel Approach for Analyzing Multiomics Data</h1>
+    <div class="authors"><strong>Krisanu Sarkar</strong>, Kunal Deo, Kshitij Jadhav</div>
+    <div class="affiliation">Indian Institute of Technology Bombay</div>
+    <div class="venue">To be submitted to ACM CIKM 2026</div>
+    <div class="links">
+        <a href="https://drive.google.com/file/d/1LDtU3G2xzYNZ3A9YVgkN4TX4tIiK8a6S/view?usp=sharing" target="_blank" style="background-color: var(--accent-color); color: white;">Paper (PDF on Drive)</a>
+        <a href="https://github.com/krisanu801/NPSOM" target="_blank">Code & Data</a>
+        <a href="https://arxiv.org/search/cs?query=Sarkar%2C+Krisanu&searchtype=author&abstracts=show&order=-announced_date_first&size=50" target="_blank">ArXiv Profile</a>
+    </div>
+</header>
+
+<main>
+    <section class="abstract">
+        <h2>Abstract</h2>
+        <p>
+            This paper introduces the Neuroplastic Self-Organizing Map (NPSOM), an unsupervised learning approach that enhances the traditional Self-Organizing Map (SOM) with neuroplasticity features. NPSOM incorporates mechanisms for synaptic decay, neurogenesis, and memory forgetting to improve the adaptability and performance of the SOM. By mimicking the brain’s ability to strengthen certain neurons’ synaptic connections and forget unnecessary information, NPSOM adapts to changing data distributions while retaining important information. The experimental results show that NPSOM outperforms MOSEGCN (best baseline) by 0.3% on the BRCA dataset while delivering similar performance on the ROSMAP dataset in terms of classification accuracy.
+        </p>
+    </section>
+
+    <section>
+        <h2>Methodology: Neuroplasticity in SOMs</h2>
+        <p>
+            NPSOM builds upon the traditional SOM by introducing three key biological-inspired mechanisms:
+        </p>
+        <ul>
+            <li><strong>Synaptic Decay:</strong> Mimics the weakening of unused neural connections over time.</li>
+            <li><strong>Neurogenesis:</strong> Allows the model to create new neurons to adapt to new data patterns.</li>
+            <li><strong>Memory Forgetting:</strong> Enables the model to discard irrelevant or redundant information, focusing on the most salient features.</li>
+        </ul>
+        <div class="figure">
+            <img src="importance_curve.png" alt="Importance Curve from NPSOM">
+            <div class="caption"><strong>Figure 1: Importance Curve from NPSOM.</strong> This curve illustrates how the model identifies and prioritizes the most significant features across the learning process.</div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Experimental Results</h2>
+        <p>
+            We evaluated NPSOM on two major multiomics datasets: <strong>TCGA-BRCA</strong> (Breast Invasive Carcinoma) and <strong>ROSMAP</strong> (Alzheimer's detection).
+        </p>
+
+        <h3>Comparison with State-of-the-Art</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Method</th>
+                    <th>BRCA Acc.</th>
+                    <th>ROSMAP Acc.</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>KNN</td><td>0.783</td><td>0.651</td></tr>
+                <tr><td>RF</td><td>0.768</td><td>0.754</td></tr>
+                <tr><td>LASSO</td><td>0.772</td><td>0.755</td></tr>
+                <tr><td>XGBoost</td><td>0.791</td><td>0.764</td></tr>
+                <tr><td>MOGONET</td><td>0.806</td><td>0.800</td></tr>
+                <tr><td>SEGCN</td><td>0.840</td><td>0.792</td></tr>
+                <tr><td>MOSEGCN</td><td>0.867</td><td>0.830</td></tr>
+                <tr class="highlight">
+                    <td><strong>NPSOM+Proto Net (Ours)</strong></td>
+                    <td><strong>0.8707 ± 0.012</strong></td>
+                    <td><strong>0.8345 ± 0.016</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="grid-container">
+            <div class="figure">
+                <img src="brca_final.jpeg" alt="BRCA Final Results">
+                <div class="caption"><strong>Figure 2: BRCA Dataset Analysis.</strong> Final visualization of the NPSOM clustering and feature importance for the BRCA dataset.</div>
+            </div>
+            <div class="figure">
+                <img src="rosmap_final.png" alt="ROSMAP Final Results">
+                <div class="caption"><strong>Figure 3: ROSMAP Dataset Analysis.</strong> Final visualization of the NPSOM clustering and feature importance for the ROSMAP dataset.</div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Ablation Study</h2>
+        <p>
+            To understand the contribution of each neuroplasticity component, we conducted an ablation study.
+        </p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Model</th>
+                    <th>BRCA Acc (%)</th>
+                    <th>ROSMAP Acc (%)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="highlight">
+                    <td><strong>Full Model</strong></td>
+                    <td><strong>87.07 ± 1.2</strong></td>
+                    <td><strong>83.45 ± 1.6</strong></td>
+                </tr>
+                <tr><td>Without Neurogenesis</td><td>68.74 ± 4.3</td><td>72.07 ± 2.7</td></tr>
+                <tr><td>Without Forgetting</td><td>82.25 ± 5.2</td><td>74.32 ± 5.7</td></tr>
+                <tr><td>Without Synaptic Decay</td><td>83.62 ± 3.1</td><td>72.09 ± 4.4</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>Conclusion</h2>
+        <p>
+            NPSOM demonstrates that incorporating neuroplasticity features into unsupervised learning models significantly enhances their ability to handle complex, high-dimensional multiomics data. By dynamically adjusting to data distributions, NPSOM provides a more robust and biologically plausible framework for feature selection and data analysis in bioinformatics.
+        </p>
+    </section>
+</main>
+
+<footer>
+    &copy; 2026 Krisanu Sarkar. Built for ACM CIKM 2026.
+</footer>
+
+</body>
+</html>
